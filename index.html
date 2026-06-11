@@ -3,45 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learn AI with Sheikh Abdul Ahad | Daily AI Lessons</title>
-    <meta name="description" content="Daily AI lessons - short, practical, and expert-led by Sheikh Abdul Ahad. Master AI concepts in minutes.">
+    <title>Little Master Pizza & Cafe | Faisalabad</title>
+    <meta name="description" content="Best Pizza restaurant in Faisalabad. Quality pizzas, pastas, and more. Open till 3:30 AM.">
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="bg-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
-
-    <section class="hero container">
-        <h1>Learn AI with<br>Sheikh Abdul Ahad</h1>
-        <p>Daily AI lessons – short and practical. Demystifying the future, one step at a time.</p>
-    </section>
-
-    <section class="lesson-section container">
-        <div class="lesson-card" id="lesson-card">
-            <span class="lesson-tag">Today's Lesson</span>
-            <h2>Understanding "Self-Attention"</h2>
-            <p>The secret sauce behind ChatGPT and modern LLMs is the <strong>Self-Attention</strong> mechanism. It allows the model to look at every other word in a sentence when processing a specific word, capturing context that traditional models missed.</p>
-            
-            <div class="code-container">
-                <pre><code><span class="code-comment"># A simple conceptual view of Attention</span>
-<span class="code-keyword">import</span> torch.nn.functional <span class="code-keyword">as</span> F
-
-<span class="code-keyword">def</span> <span class="code-func">scaled_dot_product_attention</span>(query, key, value):
-    <span class="code-comment"># Calculate relevance scores</span>
-    scores = query @ key.transpose(-<span class="code-string">2</span>, -<span class="code-string">1</span>)
-    weights = F.softmax(scores, dim=-<span class="code-string">1</span>)
-    <span class="code-keyword">return</span> weights @ value</code></pre>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">🍕</span>
+                <span class="logo-text">Little Master</span>
             </div>
-            
-            <p>By weighting different parts of the input differently, the model "attends" to what matters most. In the sentence "The animal didn't cross the street because it was too tired", Self-Attention helps the model understand that 'it' refers to 'the animal'.</p>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="admin.html" class="admin-link">Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="rating-badge">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-text">4.4 (36 reviews)</span>
+            </div>
+            <h1>Little Master Pizza & Cafe</h1>
+            <p class="tagline">The Best Pizza Restaurant in Faisalabad</p>
+            <div class="hero-info">
+                <span class="info-item">🍕 Rs 1–500 per person</span>
+                <span class="info-item">🕐 Open till 3:30 AM</span>
+                <span class="info-item">📍 F389+VQ8, Masjid Ismail Rd, Sidhupura</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">View Menu</a>
+                <a href="tel:+923157472369" class="btn btn-secondary">Call Now</a>
+            </div>
         </div>
     </section>
 
-    <footer class="cta container">
-        <p class="cta-text">Interested in more lessons?</p>
-        <a href="mailto:ahad@example.com" class="cta-email">ahad@example.com</a>
+    <!-- Features Section -->
+    <section class="features container">
+        <div class="feature-card">
+            <div class="feature-icon">🍽️</div>
+            <h3>Dine-in</h3>
+            <p>Enjoy your meal in our cozy atmosphere</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Takeout</h3>
+            <p>Grab and go - delicious food ready to take home</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Hot food delivered to your doorstep in 35 minutes</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Affordable</h3>
+            <p>Great quality at prices Rs 1–500 per person</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-subtitle">Delicious pizzas, pastas, and more</p>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="pizza">Pizza</button>
+                <button class="category-btn" data-category="pasta">Pasta</button>
+                <button class="category-btn" data-category="special">Specials</button>
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Welcome to <strong>Little Master Pizza & Cafe</strong>, the best pizza restaurant in Faisalabad! We pride ourselves on serving high-quality, delicious pizzas and pastas at affordable prices.</p>
+                    <p>Located at <strong>F389+VQ8, Masjid Ismail Rd, Sidhupura, Faisalabad, 38001</strong>, we're open late till 3:30 AM to satisfy your cravings anytime!</p>
+                    <p>Our customers love us for our great food quality, generous portions, and fast delivery service. Join our 36+ satisfied customers who have rated us 4.4 stars!</p>
+                </div>
+                <div class="about-info">
+                    <div class="info-box">
+                        <h4>📍 Location</h4>
+                        <p>F389+VQ8, Masjid Ismail Rd, Sidhupura, Faisalabad, 38001, Pakistan</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>🕐 Hours</h4>
+                        <p>Open Daily · Closes 3:30 AM</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>📞 Contact</h4>
+                        <p>+92 315 7472369</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="rating-summary">
+                <div class="rating-big">
+                    <span class="big-rating">4.4</span>
+                    <div class="stars-large">★★★★☆</div>
+                    <span class="total-reviews">36 reviews</span>
+                </div>
+            </div>
+            
+            <div class="reviews-grid" id="reviews-grid">
+                <!-- Reviews will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <h4>Address</h4>
+                            <p>F389+VQ8, Masjid Ismail Rd, Sidhupura, Faisalabad, 38001, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <h4>Phone</h4>
+                            <p><a href="tel:+923157472369">+92 315 7472369</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕐</span>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Open Daily · Closes 3:30 AM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3427.5!2d73.0!3d31.4!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDI0JzAwLjAiTiA3M8KwMDAnMDAuMCJF!5e0!3m2!1sen!2s!4v1234567890" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🍕</span>
+                    <span class="logo-text">Little Master Pizza & Cafe</span>
+                </div>
+                <p>&copy; 2024 Little Master Pizza & Cafe. All rights reserved.</p>
+                <p>Made with ❤️ in Faisalabad</p>
+            </div>
+        </div>
     </footer>
 
     <script src="script.js"></script>
